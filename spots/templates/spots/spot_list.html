@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>聖地一覧</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'spots/sidebar.html' %}
+    <div id="main-content" class="main-content">
+        <h1>聖地一覧</h1>
+        <form method="get" class="form-container" style="margin-bottom: 30px; padding: 15px;">
+            <label>ジャンル：</label>
+            <select name="genre" onchange="this.form.submit()" style="margin: 0; width: auto;">
+                <option value="">すべて</option>
+                {% for g in genres %}
+                <option value="{{ g }}" {% if g == selected_genre %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        {% for spot in spots %}
+        <div class="spot">
+            <div class="spot-image-container" style="flex: 1;">
+                {% if spot.image_url %}
+                    <img src="{{ spot.image_url }}" alt="{{ spot.title }}">
+                {% else %}
+                    <div style="height: 150px; background: #333; border-radius: 8px; display: flex; align-items: center; justify-content: center;">No Image</div>
+                {% endif %}
+            </div>
+            <div class="spot-info-container" style="flex: 2;">
+                <h2><a href="{% url 'spot_detail' spot.pk %}">{{ spot.title }}</a></h2>
+                <p>📍 {{ spot.location }}</p>
+                <p style="color: #00bcd4;">#{{ spot.spot_type }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        function openNav() { document.getElementById("mySidebar").style.width = "250px"; document.body.style.marginLeft = "250px"; }
+        function closeNav() { document.getElementById("mySidebar").style.width = "0"; document.body.style.marginLeft = "0"; }
+    </script>
+</body>
+</html>
